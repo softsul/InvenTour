@@ -67,7 +67,12 @@ if ($responsavel) {
     }
 }
 $curador = Auth::ehSoftsul() || Auth::temPapel('gestor') || Auth::temPapel('consultor') || Auth::temPapel('coordenador');
-$podeEditar = (Auth::pode('inventario.editar') || ($responsavel && Auth::pode('meus-lugares.editar'))) && in_array($x['situacao'], ['rascunho', 'ajuste'], true);
+// Quem cadastra altera no rascunho e no ajuste pedido. A curadoria (com
+// permissão de editar o inventário) altera em qualquer situação, inclusive
+// aprovada, e a experiência continua na situação em que está.
+$emEdicao = in_array($x['situacao'], ['rascunho', 'ajuste'], true);
+$podeEditar = (Auth::pode('inventario.editar') && ($emEdicao || ($curador && $id)))
+    || ($responsavel && Auth::pode('meus-lugares.editar') && $emEdicao);
 $dimensoes = json_decode((string) $x['dimensoes'], true) ?: [];
 $erro = '';
 $aqui = $id ? endereco('experiencia', $id, (string) $x['titulo']) : ($item && !empty($_GET['item']) ? '/experiencia?item=' . (int) $item['id'] : '/experiencia');
@@ -124,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'faixa_valor'        => array_key_exists((string) ($_POST['faixa_valor'] ?? ''), FAIXAS_VALOR) ? (string) $_POST['faixa_valor'] : '',
             'valor_texto'        => mb_substr(trim((string) ($_POST['valor_texto'] ?? '')), 0, 150) ?: null,
         ];
-        $enviar = $acao === 'enviar';
+        $enviar = $acao === 'enviar' && $emEdicao;
         $q = $pdo->prepare('SELECT COUNT(*) FROM inventario_midias WHERE experiencia_id = ? AND empresa_id = ?');
         $q->execute([$id, $eid]);
         $temEvidencia = $id && (int) $q->fetchColumn() > 0;
@@ -189,7 +194,7 @@ paginaFicha($x['titulo'] ?: 'Nova experiência', $responsavel ? 'meus-lugares' :
       <p><?= $item ? e((string) $item['nome']) . ' · ' : '' ?><span class="pilula <?= $tomSit ?>"><?= e($rotuloSit) ?></span></p></div>
     <?php if ($podeEditar): ?>
       <div class="acoes"><button type="submit" class="botao claro" name="acao" value="salvar"><?= icone('check') ?>Salvar</button>
-        <button type="submit" class="botao" name="acao" value="enviar"><?= icone('enviar') ?>Enviar à curadoria</button></div>
+        <?php if ($emEdicao): ?><button type="submit" class="botao" name="acao" value="enviar"><?= icone('enviar') ?>Enviar à curadoria</button><?php endif; ?></div>
     <?php endif; ?>
   </div>
   <div class="cartao">
