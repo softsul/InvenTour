@@ -17,9 +17,14 @@ Publicar:
 sudo ssh -i /root/chaves/centos8.pem centos@44.209.239.73 'sudo tee /home/www/inventour.com.br/index.php >/dev/null' < docs/site-institucional/index.php
 ```
 
+Desde 04/12/2026 segue o molde do site do EventCity (que tem o aspecto do
+softsul.com), o mesmo do ObservaTour: fontes Stack Sans, topo fixo que troca
+de tom pelo `data-tom` de cada seção, abertura escura e seções em gelo e
+névoa com cartões de 30 px de raio.
+
 O logo animado da abertura é o mesmo "mapa vivo" da entrada do painel
-(`explosaoDaMarca()` em app/svg.php e marca.css), com as cores ajustadas
-para fundo claro. Mudou lá, muda aqui também.
+(`explosaoDaMarca()` em app/svg.php e marca.css), com as cores em luz sobre
+o escuro e o emblema num círculo branco. Mudou lá, muda aqui também.
 
 O Fale conosco é um modal com reCAPTCHA v2 (chave do InvenTour, domínio
 inventour.com.br) que posta em `https://app.inventour.com.br/api/contato`
