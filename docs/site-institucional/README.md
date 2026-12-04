@@ -9,7 +9,8 @@ InvenTour para prefeituras, COMTUR, IGR, turismólogos e consultores.
   emblema, igual a `public/assets/marca/emblema.svg`). Acesso:
   `sudo ssh -i /root/chaves/centos8.pem centos@44.209.239.73`.
 - Versões anteriores no CentOS: `/root/inventour-antes-20261114` (o "em
-  breve") e `/root/inventour-antes-20261122` (a do Avise-me no lançamento).
+  breve") e `/root/inventour-antes-20261122` (a do Avise-me no lançamento) e
+  `/root/inventour-antes-20261204` (a clara, antes do molde do EventCity).
 
 Publicar:
 
