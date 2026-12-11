@@ -7257,3 +7257,24 @@ window.inventourMarcarNoFiltro = function (form, campo, ids, nome) {
   lng.addEventListener('change', calcular);
   calcular();
 })();
+
+/*
+ * App instalado no computador (PWA) abre ocupando a tela inteira. O manifesto
+ * não tem opção de abrir maximizado e o Chrome não lembra o estado da janela,
+ * então a página estica a própria janela até a área útil da tela, uma vez por
+ * janela (sessionStorage): se a pessoa diminuir de propósito, a troca de tela
+ * não estica de novo. Na aba comum o Chrome não deixa redimensionar, e nada
+ * acontece. Mesmo trecho do Orbit (erp.js, commit a710481).
+ */
+(function () {
+  'use strict';
+  try {
+    var app = window.matchMedia && (matchMedia('(display-mode: standalone)').matches
+      || matchMedia('(display-mode: window-controls-overlay)').matches);
+    if (!app || sessionStorage.getItem('janela-cheia')) { return; }
+    sessionStorage.setItem('janela-cheia', '1');
+    var s = window.screen;
+    window.moveTo(s.availLeft || 0, s.availTop || 0);
+    window.resizeTo(s.availWidth, s.availHeight);
+  } catch (e) { }
+})();
