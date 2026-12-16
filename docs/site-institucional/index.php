@@ -352,6 +352,7 @@
       <li><a href="#recursos">O que muda</a></li>
       <li><a href="#para-quem">Para quem</a></li>
       <li><a href="#ecossistema">Ecossistema</a></li>
+      <li><a href="#solucao">A solução</a></li>
       <li><a href="#quem-faz">Quem faz</a></li>
       <li class="so-celular"><button type="button" class="botao" data-abrir-contato data-assunto="demonstracao">Agendar demonstração</button></li>
       <li class="so-celular"><a class="botao contorno" href="https://app.inventour.com.br/login" target="_blank" rel="noopener">Entrar no painel</a></li>
@@ -568,6 +569,160 @@
     </div>
   </section>
 
+<!-- ==========================================================================
+  Seção "Uma solução, três plataformas". Softsul Software.
+
+  O MESMO bloco vai nas três landing pages (eventcity.com.br,
+  inventour.com.br e observatour.com.br). Só muda o data-aqui da <section>:
+  "eventcity", "inventour" ou "observatour", que marca "Você está aqui" no
+  cartão do site atual. Tudo tem o prefixo tri- para não conflitar com o CSS
+  de cada site; a fonte é herdada do site.
+
+  Arquivos: a pasta triade/ (emblemas, capa dos vídeos e os dois vídeos) vai
+  na raiz de cada site, em /triade/. Fonte: docs/pitch-triade/site/ no
+  repositório do EventCity. Os vídeos são gerados por docs/pitch-triade/video/.
+=========================================================================== -->
+<section class="tri" id="solucao" data-aqui="inventour" data-tom="escuro" aria-labelledby="tri-titulo">
+<style>
+  .tri{--tri-it:#18A890;--tri-ec:#E81850;--tri-ot:#7B70E0;--tri-fundo:#0B1628;
+    background:radial-gradient(60% 50% at 0% 0%,rgba(24,168,144,.22),transparent 70%),radial-gradient(55% 50% at 100% 100%,rgba(75,63,181,.32),transparent 70%),var(--tri-fundo);
+    color:#fff;padding:clamp(80px,11vw,140px) 0;position:relative}
+  .tri *{box-sizing:border-box}
+  .tri-wrap{width:min(1180px,100% - 40px);margin:0 auto}
+  .tri-rotulo{display:block;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .tri h2{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:500;margin:16px 0 0;max-width:20ch;color:#fff}
+  .tri-lead{font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.6;color:rgba(255,255,255,.74);max-width:62ch;margin:22px 0 0}
+  .tri-lead b{color:#fff;font-weight:600}
+  .tri-cor{display:flex;width:120px;height:5px;border-radius:3px;overflow:hidden;margin-top:26px}
+  .tri-cor i{flex:1}.tri-cor i:nth-child(1){background:var(--tri-it)}.tri-cor i:nth-child(2){background:var(--tri-ec)}.tri-cor i:nth-child(3){background:var(--tri-ot)}
+
+  .tri-video{margin-top:clamp(36px,5vw,56px);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);aspect-ratio:16/9}
+  .tri-video video{display:block;width:100%;height:100%;object-fit:cover}
+
+  .tri-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .tri-p{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px 24px 26px;border-radius:22px;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:border-color .2s,background .2s,transform .2s}
+  .tri-p:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.32);transform:translateY(-2px)}
+  .tri-p:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .tri-p img{width:46px;height:46px;background:#fff;border-radius:50%;padding:6px;margin-bottom:10px}
+  .tri-p em{font-style:normal;font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  .tri-p.it em{color:#5FD6BF}.tri-p.ec em{color:#FF6F95}.tri-p.ot em{color:#A79EF5}
+  .tri-p b{font-size:1.5rem;font-weight:600;letter-spacing:-.02em}
+  .tri-p span{color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.5}
+  .tri-p .tri-ir{margin-top:auto;padding-top:14px;font-size:.84rem;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:6px}
+  .tri-p .tri-ir svg{width:15px;height:15px}
+  .tri-p::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px}
+  .tri-p.it::before{background:var(--tri-it)}.tri-p.ec::before{background:var(--tri-ec)}.tri-p.ot::before{background:var(--tri-ot)}
+  .tri-selo{position:absolute;top:22px;right:20px;font-style:normal;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .tri-selo.dev{background:#F2B33D;color:#10203A}
+  .tri-selo.aqui{display:none;background:#fff;color:#10203A}
+  .tri[data-aqui="inventour"] .tri-p.it .aqui,.tri[data-aqui="eventcity"] .tri-p.ec .aqui,.tri[data-aqui="observatour"] .tri-p.ot .aqui{display:inline-block}
+  .tri[data-aqui="observatour"] .tri-p.ot .dev{top:54px}
+  .tri[data-aqui="inventour"] .tri-p.it,.tri[data-aqui="eventcity"] .tri-p.ec,.tri[data-aqui="observatour"] .tri-p.ot{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.38)}
+
+  .tri-juntas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(40px,6vw,64px);padding-top:30px;border-top:1px solid rgba(255,255,255,.14)}
+  .tri-juntas h3{font-size:1.1rem;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;color:#fff;line-height:1.3}
+  .tri-juntas p{color:rgba(255,255,255,.66);font-size:.93rem;line-height:1.55;margin:0}
+  .tri-bolas{display:flex;gap:5px;margin-bottom:12px}.tri-bolas i{width:11px;height:11px;border-radius:50%}
+  .tri-bolas .it{background:var(--tri-it)}.tri-bolas .ec{background:var(--tri-ec)}.tri-bolas .ot{background:var(--tri-ot)}
+
+  .tri-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:clamp(40px,6vw,60px)}
+  .tri-bt{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:500;font-size:.95rem;padding:13px 24px;border-radius:999px;cursor:pointer;text-decoration:none;
+    background:#fff;color:#10203A;border:1px solid #fff;transition:transform .2s}
+  .tri-bt:hover{transform:translateY(-1px)}
+  .tri-bt.contorno{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+  .tri-bt svg{width:17px;height:17px}
+
+  .tri-modal{margin:auto;position:fixed;inset:0;width:min(1180px,100% - 24px);height:fit-content;max-height:calc(100% - 24px);padding:0;border:0;border-radius:18px;background:#000;overflow:hidden}
+  .tri-modal::backdrop{background:rgba(5,10,20,.82)}
+  .tri-modal video{display:block;width:100%;height:auto;max-height:calc(100vh - 80px)}
+  .tri-modal .tri-fechar{position:absolute;top:10px;right:10px;z-index:1;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#10203A;font-size:1.4rem;line-height:1;cursor:pointer}
+
+  @media (max-width:900px){.tri-tres,.tri-juntas{grid-template-columns:1fr}}
+</style>
+  <div class="tri-wrap">
+    <span class="tri-rotulo">Uma solução, três plataformas</span>
+    <h2 id="tri-titulo">O turismo inteligente do município, em três peças que trabalham juntas.</h2>
+    <p class="tri-lead">O <b>InvenTour</b> mostra o que a cidade tem. O <b>EventCity</b> organiza o que acontece. O <b>ObservaTour</b> vai medir o que isso traz. Cada uma funciona sozinha; juntas, uma alimenta a outra, e a informação é digitada uma vez só.</p>
+    <div class="tri-cor" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="tri-video">
+      <video controls playsinline preload="none" poster="/triade/capa.jpg" aria-label="Vídeo: turismo inteligente no município, em dois minutos">
+        <source src="/triade/Turismo-Inteligente-video-curto.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="tri-tres">
+      <a class="tri-p it" href="https://inventour.com.br" target="_blank" rel="noopener">
+        <i class="tri-selo aqui">Você está aqui</i>
+        <img src="/triade/emblema-inventour.svg" alt="">
+        <em>Conhecer</em><b>InvenTour</b>
+        <span>O inventário turístico vivo e o portal da cidade, com formulários baseados em metodologia oficial.</span>
+        <span class="tri-ir">inventour.com.br <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="tri-p ec" href="https://eventcity.com.br" target="_blank" rel="noopener">
+        <i class="tri-selo aqui">Você está aqui</i>
+        <img src="/triade/emblema-eventcity.svg" alt="">
+        <em>Movimentar</em><b>EventCity</b>
+        <span>A agenda oficial de eventos, com curadoria do conselho, alertas de conflito e impacto medido.</span>
+        <span class="tri-ir">eventcity.com.br <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="tri-p ot" href="https://observatour.com.br" target="_blank" rel="noopener">
+        <i class="tri-selo aqui">Você está aqui</i>
+        <i class="tri-selo dev">Em desenvolvimento</i>
+        <img src="/triade/emblema-observatour.svg" alt="">
+        <em>Medir</em><b>ObservaTour</b>
+        <span>O observatório do turismo: dados oficiais, pesquisas com o visitante e indicadores.</span>
+        <span class="tri-ir">observatour.com.br <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+
+    <div class="tri-juntas">
+      <div><div class="tri-bolas" aria-hidden="true"><i class="it"></i><i class="ec"></i></div>
+        <h3>O lugar e os seus eventos, juntos</h3>
+        <p>A página de um teatro ou de um parque no portal da cidade mostra o que vai acontecer ali.</p></div>
+      <div><div class="tri-bolas" aria-hidden="true"><i class="it"></i><i class="ec"></i></div>
+        <h3>Leitos contra eventos</h3>
+        <p>Os leitos do inventário entram no alerta de hospedagem da agenda. A gestão vê as noites apertadas antes.</p></div>
+      <div><div class="tri-bolas" aria-hidden="true"><i class="it"></i><i class="ec"></i><i class="ot"></i></div>
+        <h3>Um boletim com tudo</h3>
+        <p>Oferta, agenda, dados oficiais e pesquisas no mesmo relatório, com a identidade do município. Em desenvolvimento.</p></div>
+    </div>
+
+    <div class="tri-acoes">
+      <button type="button" class="tri-bt" data-tri-completo>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Assistir à apresentação completa</button>
+      <span class="tri-rotulo" style="letter-spacing:.1em">Cerca de 7 minutos, narrada e legendada</span>
+    </div>
+  </div>
+
+  <dialog class="tri-modal" id="tri-modal" aria-label="Apresentação completa">
+    <button type="button" class="tri-fechar" data-tri-fechar aria-label="Fechar">&times;</button>
+    <video controls playsinline preload="none" poster="/triade/capa.jpg">
+      <source src="/triade/Turismo-Inteligente-video-completo.mp4" type="video/mp4">
+    </video>
+  </dialog>
+<script>
+(function () {
+  var m = document.getElementById('tri-modal');
+  if (!m || !m.showModal) { return; }
+  var v = m.querySelector('video');
+  document.querySelectorAll('[data-tri-completo]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var curto = document.querySelector('.tri-video video');
+      if (curto) { curto.pause(); }
+      m.showModal(); m.querySelector('[data-tri-fechar]').focus();
+      try { v.play(); } catch (e) { }
+    });
+  });
+  m.querySelector('[data-tri-fechar]').addEventListener('click', function () { m.close(); });
+  m.addEventListener('click', function (e) { if (e.target === m) { m.close(); } });
+  m.addEventListener('close', function () { v.pause(); });
+})();
+</script>
+</section>
+
   <section id="quem-faz" class="autoria" data-tom="claro">
     <div class="wrap">
       <div class="surge">
@@ -627,7 +782,7 @@
         </div>
       </div>
       <nav class="colunas" aria-label="Rodapé">
-        <div><b>Plataforma</b><a href="#como-funciona">Como funciona</a><a href="#recursos">O que muda</a><a href="#para-quem">Para quem</a><a href="#ecossistema">Ecossistema</a></div>
+        <div><b>Plataforma</b><a href="#como-funciona">Como funciona</a><a href="#recursos">O que muda</a><a href="#para-quem">Para quem</a><a href="#ecossistema">Ecossistema</a><a href="#solucao">A solução</a></div>
         <div><b>Acesso</b><a href="https://app.inventour.com.br/login" target="_blank" rel="noopener">Entrar</a><a href="https://app.inventour.com.br/privacidade" target="_blank" rel="noopener">Privacidade</a><button type="button" data-abrir-contato data-assunto="outro">Fale conosco</button></div>
         <div><b>Autoria</b><a href="https://softsul.com" target="_blank" rel="noopener">Softsul Software</a><a href="https://azapping.com.br" target="_blank" rel="noopener">Zapping Consultoria</a><span>Paraná, Brasil</span></div>
       </nav>

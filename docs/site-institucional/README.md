@@ -31,3 +31,10 @@ O Fale conosco é um modal com reCAPTCHA v2 (chave do InvenTour, domínio
 inventour.com.br) que posta em `https://app.inventour.com.br/api/contato`
 com o assunto `demonstracao` ou `outro`; a mensagem chega a `contato.email`
 do config. Nada de mailto. As escolhas são pílulas, sem lista nativa.
+
+Seção "Uma solução, três plataformas" (#solucao, 16/12/2026): bloco comum aos
+três sites, copiado de docs/pitch-triade/site/secao-triade.html do EventCity
+com data-aqui="inventour", sem mexer no texto. A pasta /triade/ (emblemas,
+capa e os dois vídeos) fica só no CentOS, em /home/www/inventour.com.br/triade,
+copiada de https://eventcity.com.br/triade/. Cópia anterior da página em
+/root/inventour-index-antes-20261216.php.
