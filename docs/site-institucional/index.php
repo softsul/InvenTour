@@ -661,7 +661,7 @@
       <button type="button" class="tri-bt" data-tri-completo>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         Assistir à apresentação completa</button>
-      <span class="tri-rotulo" style="letter-spacing:.1em">Cerca de 7 minutos, narrada e legendada</span>
+      <span class="tri-rotulo" style="letter-spacing:.1em">Cerca de 9 minutos, narrada e legendada</span>
     </div>
   </div>
 
