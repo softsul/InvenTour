@@ -351,7 +351,6 @@
       <li><a href="#como-funciona">Como funciona</a></li>
       <li><a href="#recursos">O que muda</a></li>
       <li><a href="#para-quem">Para quem</a></li>
-      <li><a href="#ecossistema">Ecossistema</a></li>
       <li><a href="#solucao">A solução</a></li>
       <li><a href="#quem-faz">Quem faz</a></li>
       <li class="so-celular"><button type="button" class="botao" data-abrir-contato data-assunto="demonstracao">Agendar demonstração</button></li>
@@ -534,37 +533,6 @@
       <div class="painel surge">
         <div class="lado-a"><h3>Inventário tradicional</h3><p>Relatório fechado, feito de tempos em tempos, guardado num arquivo que se perde na troca de gestão.</p></div>
         <div class="lado-b"><h3>Com o InvenTour</h3><p>Base viva e homologada, publicada para o turista, medida pelos QR Codes e guardada pelo COMTUR.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="ecossistema" class="gelo" data-tom="claro">
-    <div class="wrap">
-      <div class="cab-duplo surge">
-        <span class="rotulo">Ecossistema</span>
-        <div>
-          <h2 class="titulo-medio">A oferta é onde tudo começa.</h2>
-          <p class="texto">O InvenTour funciona sozinho. Ligado aos outros dois produtos da família, fecha o ciclo entre oferta, eventos e inteligência sobre o território.</p>
-        </div>
-      </div>
-      <div class="tres">
-        <article class="cartao escuro-cartao surge">
-          <span class="rotulo">Oferta</span>
-          <h3>InvenTour</h3>
-          <p>O inventário turístico vivo: atrativos, equipamentos, leitos e serviços, mantidos pelo trade e homologados pelo município.</p>
-        </article>
-        <article class="cartao surge">
-          <span class="rotulo">Eventos</span>
-          <h3>EventCity</h3>
-          <p>A agenda oficial do destino: eventos, curadoria, conflitos de datas, público e impacto econômico.</p>
-          <a href="https://eventcity.com.br" target="_blank" rel="noopener">eventcity.com.br</a>
-        </article>
-        <article class="cartao surge">
-          <span class="rotulo">Inteligência</span>
-          <h3>ObservaTour</h3>
-          <p>O observatório de turismo: consolida oferta, demanda e território em indicadores comparáveis, boletins e mapas.</p>
-          <a href="https://observatour.com.br" target="_blank" rel="noopener">observatour.com.br</a>
-        </article>
       </div>
     </div>
   </section>
@@ -782,7 +750,7 @@
         </div>
       </div>
       <nav class="colunas" aria-label="Rodapé">
-        <div><b>Plataforma</b><a href="#como-funciona">Como funciona</a><a href="#recursos">O que muda</a><a href="#para-quem">Para quem</a><a href="#ecossistema">Ecossistema</a><a href="#solucao">A solução</a></div>
+        <div><b>Plataforma</b><a href="#como-funciona">Como funciona</a><a href="#recursos">O que muda</a><a href="#para-quem">Para quem</a><a href="#solucao">A solução</a></div>
         <div><b>Acesso</b><a href="https://app.inventour.com.br/login" target="_blank" rel="noopener">Entrar</a><a href="https://app.inventour.com.br/privacidade" target="_blank" rel="noopener">Privacidade</a><button type="button" data-abrir-contato data-assunto="outro">Fale conosco</button></div>
         <div><b>Autoria</b><a href="https://softsul.com" target="_blank" rel="noopener">Softsul Software</a><a href="https://azapping.com.br" target="_blank" rel="noopener">Zapping Consultoria</a><span>Paraná, Brasil</span></div>
       </nav>

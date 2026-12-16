@@ -37,4 +37,5 @@ três sites, copiado de docs/pitch-triade/site/secao-triade.html do EventCity
 com data-aqui="inventour", sem mexer no texto. A pasta /triade/ (emblemas,
 capa e os dois vídeos) fica só no CentOS, em /home/www/inventour.com.br/triade,
 copiada de https://eventcity.com.br/triade/. Cópia anterior da página em
-/root/inventour-index-antes-20261216.php.
+/root/inventour-index-antes-20261216.php. Seção Ecossistema retirada no mesmo dia
+(repetia a da tríade); cópia com ela em /root/inventour-index-antes-20261216b.php.
