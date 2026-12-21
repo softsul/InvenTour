@@ -617,7 +617,7 @@
 
     <div class="tri-video">
       <video controls playsinline preload="none" poster="/triade/capa.jpg?v=20261221b" aria-label="Vídeo: turismo inteligente no município, em dois minutos">
-        <source src="/triade/Turismo-Inteligente-video-curto.mp4?v=20261226" type="video/mp4">
+        <source src="/triade/Turismo-Inteligente-video-curto.mp4?v=20261221" type="video/mp4">
       </video>
     </div>
 
@@ -669,7 +669,7 @@
   <dialog class="tri-modal" id="tri-modal" aria-label="Apresentação completa">
     <button type="button" class="tri-fechar" data-tri-fechar aria-label="Fechar">&times;</button>
     <video controls playsinline preload="none" poster="/triade/capa.jpg?v=20261221b">
-      <source src="/triade/Turismo-Inteligente-video-completo.mp4?v=20261226" type="video/mp4">
+      <source src="/triade/Turismo-Inteligente-video-completo.mp4?v=20261221" type="video/mp4">
     </video>
   </dialog>
 <script>
