@@ -48,3 +48,11 @@ compartilhamento (logo vertical sobre branco, 1200x630) e
 /root/inventour-antes-20261221. No mesmo dia a fonte do site passou de Stack Sans
 para Plus Jakarta Sans (a do manual), com o espaçamento dos títulos aberto
 porque o negativo era o da Stack Sans; o painel segue na Open Sans.
+
+Vídeos novos da tríade (emblemas V2), agendados a pedido do Luiz para sábado,
+26/12/2026, às 08h00: o timer inventour-triade-sabado do CentOS roda
+/root/triade-sabado/trocar.sh, que guarda a versão de antes em
+/root/inventour-antes-20261226 e põe no ar os dois mp4 e esta index.php (com
+?v=20261226 nos vídeos). Até lá, a página no ar é a anterior, sem o ?v.
+Mudança na página antes do sábado: atualizar também
+/root/triade-sabado/index.php, senão a troca a desfaz.
