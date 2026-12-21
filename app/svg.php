@@ -24,7 +24,8 @@ define('VERSAO_ASSETS', (string) max(
     (int) @filemtime(__DIR__ . '/../public/assets/inventour.css'),
     (int) @filemtime(__DIR__ . '/../public/assets/inventour.js'),
     (int) @filemtime(__DIR__ . '/../public/assets/marca/marca.css'),
-    (int) @filemtime(__DIR__ . '/../public/assets/marca/marca.svg'),
+    (int) @filemtime(__DIR__ . '/../public/assets/marca/emblema.svg'),
+    (int) @filemtime(__DIR__ . '/../public/assets/marca/nome.svg'),
     (int) @filemtime(__DIR__ . '/../portal/assets/portal.css'),
     (int) @filemtime(__DIR__ . '/../portal/assets/acessibilidade.js'),
     (int) @filemtime(__DIR__ . '/../portal/assets/contato.js'),
@@ -177,39 +178,40 @@ function icone(string $nome, ?int $px = null, string $classe = ''): string
 /**
  * A marca do InvenTour, a mesma do site inventour.com.br.
  *
- * Os desenhos ficam num arquivo só, public/assets/marca/marca.svg, com três
- * símbolos: o emblema (o "e" em meia-lua rosa sobre o arco azul-marinho), o
- * logo (emblema e nome) e o nome sozinho. A página usa <use> apontando para
- * ele: o arquivo vem uma vez e fica no cache, em vez de 40 KB de desenho em
- * toda página.
+ * A marca é a do manual V2 (21/12/2026, docs/marca-inventour-manual-v2.pdf):
+ * emblema do pino com a lupa e a rosa dos ventos, nome "inventour" em
+ * minúsculas ("inven" no azul-marinho, "tour" no verde) e o slogan
+ * "Inteligência em informações turísticas". Os desenhos saíram do PDF em
+ * curvas, sem fonte: assets/marca/emblema.svg (degradê), emblema-flat.svg,
+ * logo.svg e logo-vertical.svg (com slogan, para e-mail, PDF e terceiros) e
+ * nome.svg, com os símbolos "nome" e "completo" (nome e slogan), que a página
+ * usa por <use>: o arquivo vem uma vez e fica no cache.
  *
- * As cores vêm do CSS (marca.css): o rosa herda `fill` e o marinho usa
+ * As cores vêm do CSS (marca.css): o verde herda `fill` e o marinho usa
  * `currentColor`, as duas propriedades que atravessam o <use>. É assim que
  * o tema escuro clareia o marinho, que sumiria sobre o fundo preto.
  *
- * $qual: 'logo' (emblema e nome), 'simbolo' (só o emblema) ou 'palavra'
- * (só o nome). Os nomes antigos continuam valendo para as telas que já os
- * chamam.
+ * $qual: 'logo' (emblema e nome), 'simbolo' (só o emblema), 'palavra' (só o
+ * nome) ou 'completo' (nome e slogan). Os nomes antigos continuam valendo
+ * para as telas que já os chamam.
  */
 function logoInvenTour(string $qual = 'logo', string $classe = ''): string
 {
     $qual = match ($qual) {
         'simbolo', 'emblema' => 'emblema',
         'palavra', 'nome'    => 'nome',
+        'completo', 'slogan' => 'completo',
         default              => 'logo',
     };
-    $emblema = '<img class="marca-emblema-img" src="/assets/marca/emblema.svg?v=' . VERSAO_ASSETS . '" alt="" width="446" height="446">';
-    // O nome em duas cores, como no site: "inven" no marinho (color) e
-    // "tour" no verde-água (fill). textLength garante a largura do desenho
-    // com qualquer fonte.
-    $nome = '<svg class="marca-nome-svg" viewBox="0 0 480 100" aria-hidden="true" focusable="false">'
-          . '<text x="0" y="80" textLength="480" lengthAdjust="spacingAndGlyphs" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="100">'
-          . '<tspan fill="currentColor">inven</tspan><tspan>tour</tspan></text></svg>';
+    $emblema = '<img class="marca-emblema-img" src="/assets/marca/emblema.svg?v=' . VERSAO_ASSETS . '" alt="" width="90" height="90">';
+    $nome = fn (string $simbolo, string $caixa) => '<svg class="marca-nome-svg" viewBox="0 0 ' . $caixa . '" aria-hidden="true" focusable="false">'
+          . '<use href="/assets/marca/nome.svg?v=' . VERSAO_ASSETS . '#' . $simbolo . '" width="100%" height="100%"/></svg>';
     $cls = htmlspecialchars(trim('marca-svg marca-' . $qual . ' ' . $classe), ENT_QUOTES);
     return match ($qual) {
-        'emblema' => '<span class="' . $cls . '" aria-hidden="true">' . $emblema . '</span>',
-        'nome'    => '<span class="' . $cls . '" aria-hidden="true">' . $nome . '</span>',
-        default   => '<span class="' . $cls . '" aria-hidden="true">' . $emblema . $nome . '</span>',
+        'emblema'  => '<span class="' . $cls . '" aria-hidden="true">' . $emblema . '</span>',
+        'nome'     => '<span class="' . $cls . '" aria-hidden="true">' . $nome('nome', '157.6 26.2') . '</span>',
+        'completo' => '<span class="' . $cls . '" aria-hidden="true">' . $nome('completo', '157.6 41.2') . '</span>',
+        default    => '<span class="' . $cls . '" aria-hidden="true">' . $emblema . $nome('nome', '157.6 26.2') . '</span>',
     };
 }
 
@@ -490,7 +492,7 @@ function cabecaAplicativo(?bool $escuro = null): string
          . '<meta name="apple-mobile-web-app-status-bar-style" content="default">' . "\n"
          . '<meta name="apple-mobile-web-app-title" content="InvenTour">' . "\n"
          // Com versão no endereço: o iPhone guarda o ícone antigo pelo nome.
-         . '<link rel="apple-touch-icon" href="/assets/icone-180.png?v=20261022">' . "\n";
+         . '<link rel="apple-touch-icon" href="/assets/icone-180.png?v=20261221">' . "\n";
 }
 
 /**

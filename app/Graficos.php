@@ -21,7 +21,7 @@ require_once __DIR__ . '/svg.php';
 
 final class Graficos
 {
-    private const COR = '#0C6C78';
+    private const COR = '#167965';
 
     private static function cor(?string $c): string
     {

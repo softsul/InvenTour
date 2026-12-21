@@ -39,3 +39,10 @@ capa e os dois vídeos) fica só no CentOS, em /home/www/inventour.com.br/triade
 copiada de https://eventcity.com.br/triade/. Cópia anterior da página em
 /root/inventour-index-antes-20261216.php. Seção Ecossistema retirada no mesmo dia
 (repetia a da tríade); cópia com ela em /root/inventour-index-antes-20261216b.php.
+
+Marca V2 (21/12/2026): manual em docs/marca-inventour-manual-v2.pdf. No
+CentOS, /assets/icone.svg é o emblema novo, /assets/marca/nome.svg tem o nome
+em curvas (usado no topo e no rodapé), /assets/emblema.png é a imagem de
+compartilhamento (logo vertical sobre branco, 1200x630) e
+/triade/emblema-inventour.svg é o emblema novo. Cópia de antes em
+/root/inventour-antes-20261221.

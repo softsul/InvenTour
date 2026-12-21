@@ -13,9 +13,9 @@
 <meta property="og:url" content="https://inventour.com.br/">
 <meta property="og:title" content="InvenTour · Inventário turístico vivo para destinos inteligentes">
 <meta property="og:description" content="O inventário da oferta turística deixa de ser um PDF que envelhece e vira dado vivo, publicado e medido.">
-<meta property="og:image" content="https://inventour.com.br/assets/emblema.png">
-<link rel="icon" href="/assets/icone.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/emblema-180.png">
+<meta property="og:image" content="https://inventour.com.br/assets/emblema.png?v=20261221">
+<link rel="icon" href="/assets/icone.svg?v=20261221" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/emblema-180.png?v=20261221">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@400..600&family=Stack+Sans+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
   :root{
     --preto:#08080A; --preto2:#000; --gelo:#F3F3F0; --nevoa:#F5F5F7; --branco:#fff;
     --tinta:#080808; --cinza:#5E5E62; --cinza-claro:#8A8A90;
-    --marinho:#003C60; --verde:#0C6C78; --verde-vivo:#18A890; --verde-claro:#7FDCC9; --azul:#2E7CA6; --azul-claro:#8CC6E8; --ouro:#D6B23C;
+    --marinho:#0B426B; --verde:#167965; --verde-vivo:#20B295; --verde-claro:#65C48A; --azul:#1E6EA7; --azul-claro:#63B6E5; --ouro:#F3B137;
     --titulo:"Stack Sans Headline","Helvetica Neue",Arial,sans-serif;
     --texto:"Stack Sans Text","Helvetica Neue",Arial,sans-serif;
   }
@@ -57,9 +57,10 @@
   /* marca: o emblema e o nome */
   .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
   .marca img{width:30px;height:30px}
-  .palavra{font-family:var(--titulo);font-weight:600;font-size:1.22rem;letter-spacing:-.03em}
-  .palavra em{font-style:normal;color:var(--verde)}
-  .escuro .palavra em,.topo:not(.claro) .palavra em{color:var(--verde-claro)}
+  /* o nome em curvas, do manual da marca V2: "inven" no marinho (color) e
+     "tour" no verde (fill); no escuro, o marinho vira o azul-claro */
+  .palavra{display:block;height:21px;width:auto;aspect-ratio:157.6/26.2;color:var(--marinho);fill:var(--verde-vivo)}
+  .escuro .palavra,.topo:not(.claro) .palavra{color:var(--azul-claro)}
 
   /* botões em pílula */
   .botao{display:inline-flex;align-items:center;gap:10px;font:500 .92rem var(--texto);text-decoration:none;padding:12px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;
@@ -93,10 +94,10 @@
 
   /* ---- abertura: o mapa vivo do painel, em luz sobre o escuro ---- */
   .hero{--tam:min(290px,28vh,60vw);height:100vh;height:100svh;min-height:500px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:calc(68px + 1vh) 0 7vh;
-    background:radial-gradient(42% 46% at 50% 40%,rgba(12,108,120,.55),transparent 70%),radial-gradient(30% 30% at 50% 38%,rgba(46,124,166,.28),transparent 70%),var(--preto2)}
+    background:radial-gradient(42% 46% at 50% 40%,rgba(22,121,101,.55),transparent 70%),radial-gradient(30% 30% at 50% 38%,rgba(30,110,167,.28),transparent 70%),var(--preto2)}
   .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1px);background-size:140px 140px;opacity:.12;pointer-events:none}
   .faixa{position:absolute;left:50%;top:34%;width:min(1100px,120vw);height:120px;translate:-50% -50%;rotate:-6deg;pointer-events:none;
-    background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.5),rgba(127,220,201,.25) 30%,transparent 70%);filter:blur(18px);opacity:.5;animation:faixa 9s ease-in-out infinite}
+    background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.5),rgba(101,196,138,.25) 30%,transparent 70%);filter:blur(18px);opacity:.5;animation:faixa 9s ease-in-out infinite}
   .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
   .hero .rotulo{color:rgba(255,255,255,.62);margin-top:min(10px,1.2vh);font-size:min(.72rem,1.6vh)}
   .hero h1{font-size:min(clamp(1.6rem,5.6vw,4.9rem),7vh);font-weight:500;letter-spacing:-.045em;line-height:1.02;margin:min(22px,2.4vh) 0 min(26px,2.8vh);max-width:20ch}
@@ -107,10 +108,10 @@
 
   .mapa-marca{position:relative;width:var(--tam);height:var(--tam);margin:0 auto;flex:none;animation:aparece 1.2s ease both}
   .mapa-marca .halo{position:absolute;left:50%;top:50%;width:66%;height:66%;translate:-50% -50%;border-radius:50%;
-    background:radial-gradient(circle,rgba(24,168,144,.5),rgba(46,124,166,.2) 45%,transparent 70%);filter:blur(14px);animation:halo 6s ease-in-out infinite}
+    background:radial-gradient(circle,rgba(32,178,149,.5),rgba(30,110,167,.2) 45%,transparent 70%);filter:blur(14px);animation:halo 6s ease-in-out infinite}
   .mapa-vivo{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:revela .95s cubic-bezier(.2,.85,.25,1) both}
-  .mapa-vivo .mapa-disco{fill:rgba(255,255,255,.025);stroke:rgba(127,220,201,.32);stroke-width:1.3}
-  .mapa-vivo .curvas{fill:none;stroke:rgba(140,198,232,.24);stroke-width:1.2;animation:deriva 18s ease-in-out infinite alternate}
+  .mapa-vivo .mapa-disco{fill:rgba(255,255,255,.025);stroke:rgba(101,196,138,.32);stroke-width:1.3}
+  .mapa-vivo .curvas{fill:none;stroke:rgba(99,182,229,.24);stroke-width:1.2;animation:deriva 18s ease-in-out infinite alternate}
   .mapa-vivo .grade{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1;stroke-dasharray:3 6}
   .mapa-vivo .rota{fill:none;stroke:var(--ouro);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 9;opacity:.95;animation:rota 9s linear infinite}
   .mapa-vivo .pino{transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:pino .7s cubic-bezier(.3,1.5,.5,1) both}
@@ -135,7 +136,7 @@
   .mapa-marca .ondas span:nth-child(2){animation-delay:1.2s}
   .mapa-marca .ondas span:nth-child(3){animation-delay:2.4s}
   .mapa-marca .emblema{position:absolute;left:50%;top:50%;width:31%;height:auto;translate:-50% -50%;padding:4%;background:#fff;border-radius:50%;
-    box-shadow:0 0 0 6px rgba(255,255,255,.06),0 10px 40px rgba(24,168,144,.5);animation:respira 5.5s ease-in-out infinite}
+    box-shadow:0 0 0 6px rgba(255,255,255,.06),0 10px 40px rgba(32,178,149,.5);animation:respira 5.5s ease-in-out infinite}
   @keyframes rota{to{stroke-dashoffset:-200}}
   @keyframes pino{from{opacity:0;transform:translateY(-26px) scale(.6)}to{opacity:1;transform:none}}
   @keyframes ping{0%{opacity:.8;transform:scale(.6)}80%,100%{opacity:0;transform:scale(3.2)}}
@@ -160,7 +161,7 @@
   .cartao h3{font-size:clamp(1.7rem,2.6vw,2.4rem);margin:auto 0 14px;padding-top:70px}
   .cartao p{color:var(--cinza);font-size:.95rem}
   .cartao a{color:var(--tinta);font-size:.88rem;margin-top:18px;text-underline-offset:4px}
-  .cartao.escuro-cartao{background:radial-gradient(80% 60% at 100% 100%,rgba(46,124,166,.32),transparent 70%),radial-gradient(70% 60% at 20% 110%,rgba(12,108,120,.85),transparent 70%),#0B1214;color:#fff;border-color:#0B1214}
+  .cartao.escuro-cartao{background:radial-gradient(80% 60% at 100% 100%,rgba(30,110,167,.32),transparent 70%),radial-gradient(70% 60% at 20% 110%,rgba(22,121,101,.85),transparent 70%),#0B1214;color:#fff;border-color:#0B1214}
   .cartao.escuro-cartao .rotulo{color:rgba(255,255,255,.55)}
   .cartao.escuro-cartao p,.cartao.escuro-cartao li{color:rgba(255,255,255,.74)}
   .cartao.escuro-cartao ul{border-top-color:rgba(255,255,255,.14)}
@@ -192,18 +193,18 @@
   .recurso p{color:var(--cinza);font-size:.92rem}
 
   /* ---- para quem: cartões escuros com brilho ---- */
-  .publicos{overflow:hidden;background:radial-gradient(40% 50% at 0% 10%,rgba(12,108,120,.5),transparent 70%),var(--preto)}
+  .publicos{overflow:hidden;background:radial-gradient(40% 50% at 0% 10%,rgba(22,121,101,.5),transparent 70%),var(--preto)}
   .cartao-escuro{position:relative;border-radius:30px;border:1px solid rgba(255,255,255,.16);padding:28px 30px 32px;display:flex;flex-direction:column;min-height:340px;
     background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));box-shadow:0 28px 90px rgba(0,0,0,.28);transition:border-color .3s,background .3s}
   .cartao-escuro:hover{border-color:rgba(255,255,255,.32)}
-  .cartao-escuro.brilho{background:radial-gradient(80% 60% at 100% 100%,rgba(46,124,166,.34),transparent 70%),radial-gradient(70% 60% at 30% 110%,rgba(12,108,120,.85),transparent 70%),#0B1214;border-color:rgba(255,255,255,.28)}
+  .cartao-escuro.brilho{background:radial-gradient(80% 60% at 100% 100%,rgba(30,110,167,.34),transparent 70%),radial-gradient(70% 60% at 30% 110%,rgba(22,121,101,.85),transparent 70%),#0B1214;border-color:rgba(255,255,255,.28)}
   .cartao-escuro .topo-cartao{display:flex;align-items:center;gap:12px;font-size:.72rem;color:rgba(255,255,255,.5)}
   .pilula{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
   .cartao-escuro h3{font-size:clamp(2rem,3.2vw,2.9rem);margin:auto 0 22px;padding-top:60px}
   .cartao-escuro p{color:rgba(255,255,255,.72);font-size:.95rem;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
 
   /* ---- antes e depois: o caminho do dado ---- */
-  .destaque{background:radial-gradient(45% 60% at 85% 50%,rgba(12,108,120,.5),transparent 70%),var(--preto)}
+  .destaque{background:radial-gradient(45% 60% at 85% 50%,rgba(22,121,101,.5),transparent 70%),var(--preto)}
   .destaque .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
   .destaque h2{margin:20px 0 24px}
   .lista-ok{list-style:none;margin-top:30px;display:flex;flex-direction:column;counter-reset:passo}
@@ -214,7 +215,7 @@
   .lado-a,.lado-b{border-radius:22px;padding:22px 24px;border:1px solid rgba(255,255,255,.1)}
   .lado-a{background:rgba(255,255,255,.02)}
   .lado-a p{color:rgba(255,255,255,.5)}
-  .lado-b{background:radial-gradient(80% 80% at 100% 100%,rgba(46,124,166,.3),transparent 70%),radial-gradient(70% 70% at 10% 110%,rgba(12,108,120,.7),transparent 70%),#0B1214;border-color:rgba(127,220,201,.35)}
+  .lado-b{background:radial-gradient(80% 80% at 100% 100%,rgba(30,110,167,.3),transparent 70%),radial-gradient(70% 70% at 10% 110%,rgba(22,121,101,.7),transparent 70%),#0B1214;border-color:rgba(101,196,138,.35)}
   .lado-b p{color:rgba(255,255,255,.85)}
   .painel h3{font-family:var(--texto);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px}
   .lado-b h3{color:var(--verde-claro)}
@@ -229,7 +230,7 @@
   .partida .texto{margin:0 auto}
   .frase{max-width:780px;margin:44px auto 0;text-align:left}
   .frase label{font-size:.8rem;color:var(--cinza);margin-left:4px}
-  .frase-caixa{display:flex;gap:8px;align-items:center;background:#fff;border-radius:22px;padding:8px 8px 8px 22px;margin-top:8px;box-shadow:0 18px 60px -24px rgba(0,60,96,.35),0 0 0 1px rgba(0,0,0,.05)}
+  .frase-caixa{display:flex;gap:8px;align-items:center;background:#fff;border-radius:22px;padding:8px 8px 8px 22px;margin-top:8px;box-shadow:0 18px 60px -24px rgba(11,66,107,.35),0 0 0 1px rgba(0,0,0,.05)}
   .frase-caixa input{flex:1;border:0;outline:0;font:inherit;font-size:1rem;background:transparent;min-width:0;padding:10px 0;color:var(--tinta)}
   .frase-caixa .botao{border-radius:14px;padding:13px 20px}
   .comece{margin-top:30px}
@@ -346,7 +347,7 @@
 
 <header class="topo" id="topo">
   <div class="wrap">
-    <a class="marca" href="#inicio" aria-label="InvenTour, início"><img src="/assets/icone.svg" alt="" width="30" height="30"><span class="palavra">Inven<em>Tour</em></span></a>
+    <a class="marca" href="#inicio" aria-label="InvenTour, início"><img src="/assets/icone.svg?v=20261221" alt="" width="30" height="30"><svg class="palavra" viewBox="0 0 157.6 26.2" aria-hidden="true" focusable="false"><use href="/assets/marca/nome.svg?v=20261221#nome" width="100%" height="100%"/></svg></a>
     <ul class="menu" id="menu">
       <li><a href="#como-funciona">Como funciona</a></li>
       <li><a href="#recursos">O que muda</a></li>
@@ -387,7 +388,7 @@
           <g transform="translate(62 236)"><g class="pino ouro"><ellipse class="sombra" cx="0" cy="1" rx="7" ry="2.4"/><path d="M0 0C-6-9-11-14-11-21a11 11 0 1 1 22 0c0 7-5 12-11 21z"/><circle cx="0" cy="-21" r="4.2"/><circle class="ping" cx="0" cy="0" r="6"/></g></g>
         </svg>
         <div class="ondas"><span></span><span></span><span></span></div>
-        <img class="emblema" src="/assets/icone.svg" alt="" width="96" height="96">
+        <img class="emblema" src="/assets/icone.svg?v=20261221" alt="" width="96" height="96">
       </div>
       <span class="rotulo">Inteligência em informações turísticas</span>
       <h1>O inventário turístico que <em>não morre no dia seguinte</em>.</h1>
@@ -552,8 +553,8 @@
 =========================================================================== -->
 <section class="tri" id="solucao" data-aqui="inventour" data-tom="escuro" aria-labelledby="tri-titulo">
 <style>
-  .tri{--tri-it:#18A890;--tri-ec:#E81850;--tri-ot:#7B70E0;--tri-fundo:#0B1628;
-    background:radial-gradient(60% 50% at 0% 0%,rgba(24,168,144,.22),transparent 70%),radial-gradient(55% 50% at 100% 100%,rgba(75,63,181,.32),transparent 70%),var(--tri-fundo);
+  .tri{--tri-it:#20B295;--tri-ec:#E81850;--tri-ot:#1E6EA7;--tri-fundo:#0B1628;
+    background:radial-gradient(60% 50% at 0% 0%,rgba(32,178,149,.22),transparent 70%),radial-gradient(55% 50% at 100% 100%,rgba(30,110,167,.32),transparent 70%),var(--tri-fundo);
     color:#fff;padding:clamp(80px,11vw,140px) 0;position:relative}
   .tri *{box-sizing:border-box}
   .tri-wrap{width:min(1180px,100% - 40px);margin:0 auto}
@@ -574,7 +575,7 @@
   .tri-p:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .tri-p img{width:46px;height:46px;background:#fff;border-radius:50%;padding:6px;margin-bottom:10px}
   .tri-p em{font-style:normal;font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
-  .tri-p.it em{color:#5FD6BF}.tri-p.ec em{color:#FF6F95}.tri-p.ot em{color:#A79EF5}
+  .tri-p.it em{color:#65C48A}.tri-p.ec em{color:#FF6F95}.tri-p.ot em{color:#8EC3EE}
   .tri-p b{font-size:1.5rem;font-weight:600;letter-spacing:-.02em}
   .tri-p span{color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.5}
   .tri-p .tri-ir{margin-top:auto;padding-top:14px;font-size:.84rem;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:6px}
@@ -615,7 +616,7 @@
     <div class="tri-cor" aria-hidden="true"><i></i><i></i><i></i></div>
 
     <div class="tri-video">
-      <video controls playsinline preload="none" poster="/triade/capa.jpg" aria-label="Vídeo: turismo inteligente no município, em dois minutos">
+      <video controls playsinline preload="none" poster="/triade/capa.jpg?v=20261221b" aria-label="Vídeo: turismo inteligente no município, em dois minutos">
         <source src="/triade/Turismo-Inteligente-video-curto.mp4" type="video/mp4">
       </video>
     </div>
@@ -623,7 +624,7 @@
     <div class="tri-tres">
       <a class="tri-p it" href="https://inventour.com.br" target="_blank" rel="noopener">
         <i class="tri-selo aqui">Você está aqui</i>
-        <img src="/triade/emblema-inventour.svg" alt="">
+        <img src="/triade/emblema-inventour.svg?v=20261221" alt="">
         <em>Conhecer</em><b>InvenTour</b>
         <span>O inventário turístico vivo e o portal da cidade, com formulários baseados em metodologia oficial.</span>
         <span class="tri-ir">inventour.com.br <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
@@ -638,7 +639,7 @@
       <a class="tri-p ot" href="https://observatour.com.br" target="_blank" rel="noopener">
         <i class="tri-selo aqui">Você está aqui</i>
         <i class="tri-selo dev">Em desenvolvimento</i>
-        <img src="/triade/emblema-observatour.svg" alt="">
+        <img src="/triade/emblema-observatour.svg?v=20261221" alt="">
         <em>Medir</em><b>ObservaTour</b>
         <span>O observatório do turismo: dados oficiais, pesquisas com o visitante e indicadores.</span>
         <span class="tri-ir">observatour.com.br <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
@@ -667,7 +668,7 @@
 
   <dialog class="tri-modal" id="tri-modal" aria-label="Apresentação completa">
     <button type="button" class="tri-fechar" data-tri-fechar aria-label="Fechar">&times;</button>
-    <video controls playsinline preload="none" poster="/triade/capa.jpg">
+    <video controls playsinline preload="none" poster="/triade/capa.jpg?v=20261221b">
       <source src="/triade/Turismo-Inteligente-video-completo.mp4" type="video/mp4">
     </video>
   </dialog>
@@ -760,7 +761,7 @@
 
 <footer>
   <div class="wrap">
-    <div><span class="marca"><img src="/assets/icone.svg" alt="" width="28" height="28"><span class="palavra">Inven<em>Tour</em></span></span><small>O inventário vivo do seu destino.</small></div>
+    <div><span class="marca"><img src="/assets/icone.svg?v=20261221" alt="" width="28" height="28"><svg class="palavra" viewBox="0 0 157.6 26.2" role="img" aria-label="InvenTour"><use href="/assets/marca/nome.svg?v=20261221#nome" width="100%" height="100%"/></svg></span><small>O inventário vivo do seu destino.</small></div>
     <span class="direita">Da mesma equipe do <a href="https://eventcity.com.br" target="_blank" rel="noopener">EventCity</a> e do <a href="https://observatour.com.br" target="_blank" rel="noopener">ObservaTour</a>.</span>
     <span class="direita">Produto <a href="https://softsul.com" target="_blank" rel="noopener">Softsul Software</a> e <a href="https://azapping.com.br" target="_blank" rel="noopener">Zapping Consultoria</a> · © 2026 InvenTour</span>
   </div>

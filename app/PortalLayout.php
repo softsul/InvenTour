@@ -67,8 +67,8 @@ final class PortalLayout
 <?php if (!empty($og['imagem'])): ?><meta property="og:image" content="<?= e($host . $og['imagem']) ?>"><meta name="twitter:card" content="summary_large_image"><?php endif; ?>
 <?php if ($indexar && !empty($og['jsonld'])) { require_once __DIR__ . '/PortalSeo.php'; echo PortalSeo::bloco((array) $og['jsonld']); } ?>
 <meta name="theme-color" content="#<?= e($cor) ?>">
-<link rel="icon" href="/assets/icone.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/icone-180.png">
+<link rel="icon" href="/assets/icone.svg?v=20261221" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icone-180.png?v=20261221">
 <link rel="preload" href="/assets/fontes/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/portal.css?v=<?= $versao('portal.css') ?>">
 <link rel="stylesheet" href="/acento.css?c=<?= e($cor) ?>">

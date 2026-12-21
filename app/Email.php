@@ -43,7 +43,9 @@ final class Email
      */
     public static function molde(string $titulo, string $corpo, ?array $botao = null): string
     {
-        $marca = '#182633';
+        // Azul-marinho da marca (manual V2): botão. O cabeçalho é branco, com o
+        // logo colorido e o slogan, como no manual.
+        $marca = '#0B426B';
         $tinta = '#182633';
         $fraca = '#5A6673';
         $cfg   = require __DIR__ . '/config.php';
@@ -57,7 +59,7 @@ final class Email
               . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2F4F6;padding:28px 12px;"><tr><td align="center">'
               . '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:560px;max-width:100%;background:#FFFFFF;'
               . 'border-radius:14px;border:1px solid #D8DDE2;font-family:Open Sans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">'
-              . '<tr><td style="padding:18px 28px;background:' . $marca . ';border-radius:14px 14px 0 0;"><img src="' . e($logo) . '" width="150" alt="' . e($nome) . '" style="display:block;border:0;width:150px;height:auto;"></td></tr>'
+              . '<tr><td style="padding:20px 28px 16px;background:#FFFFFF;border-bottom:3px solid #20B295;border-radius:14px 14px 0 0;"><img src="' . e($logo) . '" width="220" alt="' . e($nome) . '" style="display:block;border:0;width:220px;height:auto;"></td></tr>'
               . '<tr><td style="padding:16px 28px 0;"><h1 style="margin:0;font-size:19px;line-height:1.3;color:' . $tinta . ';">' . e($titulo) . '</h1></td></tr>'
               . '<tr><td style="padding:12px 28px 0;font-size:15px;line-height:1.6;color:' . $tinta . ';">' . $corpo . '</td></tr>';
         if ($botao) {

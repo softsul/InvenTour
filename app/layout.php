@@ -138,7 +138,7 @@ function paginaInicio(string $titulo, string $moduloAtivo = ''): void
               aria-haspopup="true" aria-expanded="false" aria-controls="menu-produtos"
               data-versao="<?= $versaoPropria ? e($versaoPropria['versao']) : '' ?>"
               title="InvenTour<?= $versaoPropria ? ', versão ' . e($versaoPropria['versao']) : '' ?>. Clique para ver os outros produtos da Softsul.">
-        <img class="icone-produto" src="/assets/icone.svg" alt="" width="28" height="28">
+        <img class="icone-produto" src="/assets/icone.svg?v=<?= VERSAO_ASSETS ?>" alt="" width="28" height="28">
         <span class="quem">
           <b>InvenTour</b>
           <span><?= $versaoPropria ? 'versão ' . e($versaoPropria['versao']) : 'versão não gerada' ?></span>
@@ -591,8 +591,8 @@ function acessoInicio(string $titulo, string $frase, string $explica): void
   <a class="voltar-acesso" href="https://portal.inventour.com.br/" data-voltar-app hidden><?= icone('seta') ?><span>Voltar</span></a>
   <section class="acesso-marca palco-escuro">
     <?= explosaoDaMarca() ?>
-    <?php /* Só o nome: o emblema já está no centro dos raios. */ ?>
-    <?= logoInvenTour('palavra') ?>
+    <?php /* Nome e slogan: o emblema já está no centro do mapa. */ ?>
+    <?= logoInvenTour('completo') ?>
     <div class="dizer">
       <h1><?= e($frase) ?></h1>
       <p><?= e($explica) ?></p>
