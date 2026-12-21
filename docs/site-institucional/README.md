@@ -45,4 +45,6 @@ CentOS, /assets/icone.svg é o emblema novo, /assets/marca/nome.svg tem o nome
 em curvas (usado no topo e no rodapé), /assets/emblema.png é a imagem de
 compartilhamento (logo vertical sobre branco, 1200x630) e
 /triade/emblema-inventour.svg é o emblema novo. Cópia de antes em
-/root/inventour-antes-20261221.
+/root/inventour-antes-20261221. No mesmo dia a fonte do site passou de Stack Sans
+para Plus Jakarta Sans (a do manual), com o espaçamento dos títulos aberto
+porque o negativo era o da Stack Sans; o painel segue na Open Sans.

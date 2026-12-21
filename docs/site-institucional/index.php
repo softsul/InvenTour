@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/emblema-180.png?v=20261221">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@400..600&family=Stack+Sans+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"InvenTour","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android","description":"Inventário da oferta turística sempre atualizado: coleta de campo com app, caderno oficial, portal do destino e inteligência de demanda.","publisher":{"@type":"Organization","name":"Softsul Software"},"url":"https://inventour.com.br/","inLanguage":"pt-BR"}</script>
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -28,16 +28,16 @@
     --preto:#08080A; --preto2:#000; --gelo:#F3F3F0; --nevoa:#F5F5F7; --branco:#fff;
     --tinta:#080808; --cinza:#5E5E62; --cinza-claro:#8A8A90;
     --marinho:#0B426B; --verde:#167965; --verde-vivo:#20B295; --verde-claro:#65C48A; --azul:#1E6EA7; --azul-claro:#63B6E5; --ouro:#F3B137;
-    --titulo:"Stack Sans Headline","Helvetica Neue",Arial,sans-serif;
-    --texto:"Stack Sans Text","Helvetica Neue",Arial,sans-serif;
+    --titulo:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+    --texto:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:var(--texto);color:var(--tinta);background:var(--branco);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  body{word-spacing:.04em;font-family:var(--texto);color:var(--tinta);background:var(--branco);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   img,svg{display:block}
   .wrap{width:min(1250px,100% - 40px);margin:0 auto}
-  h1,h2,h3{font-family:var(--titulo);font-weight:500;letter-spacing:-.04em;line-height:1.02}
+  h1,h2,h3{word-spacing:.08em;font-family:var(--titulo);font-weight:500;letter-spacing:-.02em;line-height:1.02}
   section{position:relative;padding:clamp(80px,11vw,150px) 0}
   .escuro{background:var(--preto);color:#fff}
   .gelo{background:var(--gelo)}
@@ -47,7 +47,7 @@
   .escuro .rotulo{color:rgba(255,255,255,.55)}
   .titulo-grande{font-size:clamp(2.6rem,6.2vw,5.3rem)}
   .titulo-medio{font-size:clamp(2.2rem,4.8vw,4.2rem)}
-  .sub{font-family:var(--titulo);font-size:clamp(1.5rem,2.8vw,2.4rem);font-weight:500;letter-spacing:-.03em;line-height:1.12;color:var(--cinza-claro);margin-top:24px}
+  .sub{font-family:var(--titulo);font-size:clamp(1.5rem,2.8vw,2.4rem);font-weight:500;letter-spacing:-.015em;line-height:1.12;color:var(--cinza-claro);margin-top:24px}
   .texto{color:var(--cinza);font-size:1.02rem;max-width:58ch}
   .escuro .texto{color:rgba(255,255,255,.62)}
   .cab-duplo{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start;margin-bottom:clamp(48px,7vw,90px)}
@@ -100,7 +100,7 @@
     background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.5),rgba(101,196,138,.25) 30%,transparent 70%);filter:blur(18px);opacity:.5;animation:faixa 9s ease-in-out infinite}
   .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
   .hero .rotulo{color:rgba(255,255,255,.62);margin-top:min(10px,1.2vh);font-size:min(.72rem,1.6vh)}
-  .hero h1{font-size:min(clamp(1.6rem,5.6vw,4.9rem),7vh);font-weight:500;letter-spacing:-.045em;line-height:1.02;margin:min(22px,2.4vh) 0 min(26px,2.8vh);max-width:20ch}
+  .hero h1{font-size:min(clamp(1.6rem,5.6vw,4.9rem),7vh);font-weight:500;letter-spacing:-.022em;line-height:1.02;margin:min(22px,2.4vh) 0 min(26px,2.8vh);max-width:20ch}
   .hero h1 em{font-style:normal;background:linear-gradient(95deg,#fff 10%,var(--verde-claro) 60%,var(--azul-claro));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero .lead{font-size:max(.86rem,min(clamp(1.05rem,1.7vw,1.25rem),2.5vh));color:rgba(255,255,255,.78);max-width:54ch}
   .hero .acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:min(36px,4vh)}
@@ -177,19 +177,19 @@
   .dores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:clamp(56px,8vw,100px)}
   .dor{background:#F7F7F5;border:1px solid rgba(0,0,0,.07);border-radius:26px;padding:22px 22px 26px;display:flex;flex-direction:column;min-height:220px}
   .dor small{font-size:.72rem;color:var(--cinza-claro)}
-  .dor h3{font-size:1.45rem;letter-spacing:-.03em;line-height:1.1;margin:auto 0 10px;padding-top:40px}
+  .dor h3{font-size:1.45rem;letter-spacing:-.015em;line-height:1.1;margin:auto 0 10px;padding-top:40px}
   .dor p{color:var(--cinza);font-size:.9rem}
 
   /* ---- como funciona ---- */
   .nota{border-left:1px solid rgba(0,0,0,.14);padding-left:22px;max-width:340px;justify-self:end}
-  .nota b{display:block;font-family:var(--titulo);font-weight:500;font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+  .nota b{word-spacing:.08em;display:block;font-family:var(--titulo);font-weight:500;font-size:1.25rem;letter-spacing:-.01em;line-height:1.2}
   .nota span{display:block;color:var(--cinza);font-size:.88rem;margin-top:10px}
 
   /* ---- recursos: grade limpa, sem caixas ---- */
   .recursos-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
   .recurso{border-top:1px solid rgba(0,0,0,.12);padding:26px 0 40px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start}
   .recurso svg{width:22px;height:22px;color:var(--verde);margin-top:2px;grid-row:span 2}
-  .recurso h3{font-size:1.32rem;letter-spacing:-.025em;line-height:1.15}
+  .recurso h3{font-size:1.32rem;letter-spacing:-.013em;line-height:1.15}
   .recurso p{color:var(--cinza);font-size:.92rem}
 
   /* ---- para quem: cartões escuros com brilho ---- */
@@ -219,7 +219,7 @@
   .lado-b p{color:rgba(255,255,255,.85)}
   .painel h3{font-family:var(--texto);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px}
   .lado-b h3{color:var(--verde-claro)}
-  .painel p{font-family:var(--titulo);font-size:clamp(1.15rem,1.8vw,1.45rem);letter-spacing:-.02em;line-height:1.25}
+  .painel p{font-family:var(--titulo);font-size:clamp(1.15rem,1.8vw,1.45rem);letter-spacing:-.01em;line-height:1.25}
 
   /* ---- quem faz ---- */
   .autoria .cartao h3{padding-top:90px}
