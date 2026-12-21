@@ -12,7 +12,7 @@ body.campo{display:block; min-width:0; overflow-x:hidden; margin:0; background:v
   background:var(--branco); border-bottom:1px solid var(--traco)}
 .campo-topo .marca-svg{height:30px; display:inline-flex; align-items:center; gap:6px}
 .campo-topo .marca-emblema-img{width:28px; height:28px}
-.campo-topo .marca-nome-svg{height:20px; width:auto; color:#16324F; fill:#20B295}
+.campo-topo .marca-nome-svg{height:20px; width:auto; color:#0B426B; fill:#20B295}
 .campo-topo .quem{flex:1; min-width:0; display:flex; flex-direction:column; text-align:right; line-height:1.25}
 .campo-topo .quem b{font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .campo-topo .quem span{font-size:11.5px; color:var(--suave); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -25,7 +25,7 @@ body.campo{display:block; min-width:0; overflow-x:hidden; margin:0; background:v
   border-radius:var(--r-g); display:flex; flex-direction:column; gap:14px; text-align:center}
 .campo-conectar .marca-svg{height:56px; justify-content:center; display:inline-flex; gap:10px; align-items:center; margin:0 auto}
 .campo-conectar .marca-emblema-img{width:52px; height:52px}
-.campo-conectar .marca-nome-svg{height:34px; width:auto; color:#16324F; fill:#20B295}
+.campo-conectar .marca-nome-svg{height:34px; width:auto; color:#0B426B; fill:#20B295}
 .campo-conectar h1{margin:6px 0 0; font-size:20px}
 .campo-conectar ol{margin:0; padding-left:20px; text-align:left; color:var(--suave); font-size:14px; line-height:1.6}
 .campo-conectar .entrada input{text-align:center; font-family:var(--dado); font-size:24px; letter-spacing:.18em; text-transform:uppercase}
@@ -34,7 +34,7 @@ body.campo{display:block; min-width:0; overflow-x:hidden; margin:0; background:v
 
 /* Novo item: botão flutuante, ao alcance do polegar. */
 .botao.flutuante{position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:15; width:auto;
-  padding:15px 22px; border-radius:999px; box-shadow:0 10px 24px -8px rgba(12,108,120,.7)}
+  padding:15px 22px; border-radius:999px; box-shadow:0 10px 24px -8px rgba(22,121,101,.7)}
 
 /* Sobre e desconectar. */
 #campo-sobre .corpo-dialogo p{margin:0}

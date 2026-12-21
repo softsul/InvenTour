@@ -8,11 +8,11 @@
    tema, que é o que faz os produtos parecerem família. O resto é o que todo
    painel da casa tem e o tema do Orbit não traz.
 
-   ACENTO: o verde-petróleo da marca (site inventour.com.br, 20/11/2026).
-   O verde-água oficial #18A890 dá 3:1 com texto branco, abaixo do mínimo
-   de 4,5; botão e link usam o petróleo #0C6C78 (5,9:1), e o verde-água fica
-   no logo e nos detalhes (assets/marca/marca.css). No tema escuro, #4FD1B8
-   (sobre o fundo). O degradê vai do petróleo ao azul da marca. Os nomes
+   ACENTO: o verde da marca (manual V2, 21/12/2026). O verde oficial
+   #20B295 dá 2,7:1 com texto branco, abaixo do mínimo de 4,5; botão e link
+   usam o mesmo verde escurecido, #167965 (5,3:1), e o verde oficial fica no
+   logo e nos detalhes (assets/marca/marca.css). No tema escuro, #4BD3B6
+   (sobre o fundo). O degradê vai do verde ao azul #1E6EA7 da marca. Os nomes
    continuam --indigo etc. porque é assim que o tema.css e as telas os
    chamam.
    ========================================================================== */
@@ -37,13 +37,13 @@
 
 :root{
   /* acento provisório (ver o cabeçalho) */
-  --indigo:#0C6C78;
-  --indigo-fte:#08525C;
-  --indigo-sup:#E3F5F1;
-  --ciano:#2E7CA6;
-  --acento-borda:#9ED9CC;
-  --gradiente:linear-gradient(96deg, #0C6C78 0%, #128A84 55%, #2E7CA6 165%);
-  --anel:0 0 0 3px rgba(12,108,120,.18);
+  --indigo:#167965;
+  --indigo-fte:#105648;
+  --indigo-sup:#E4F6F1;
+  --ciano:#1E6EA7;
+  --acento-borda:#A3DDCF;
+  --gradiente:linear-gradient(96deg, #167965 0%, #18907A 55%, #1E6EA7 165%);
+  --anel:0 0 0 3px rgba(22,121,101,.18);
 
   --ui:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --dado:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -53,12 +53,12 @@
    acento muda, mais claro, para ter contraste sobre o fundo escuro. O botão
    principal mantém o degradê do claro, com texto branco. */
 :root[data-tema="escuro"]{
-  --indigo:#4FD1B8;
+  --indigo:#4BD3B6;
   --indigo-fte:#8FE6D4;
   --indigo-sup:#0F2E2A;
-  --ciano:#2E7CA6;
+  --ciano:#63B6E5;
   --acento-borda:#1F6B60;
-  --gradiente:linear-gradient(96deg, #0C6C78 0%, #128A84 55%, #2E7CA6 165%);
+  --gradiente:linear-gradient(96deg, #167965 0%, #18907A 55%, #1E6EA7 165%);
   --anel:0 0 0 3px rgba(79,209,184,.28);
 }
 /* O que o tema do Orbit pinta com o índigo fixo no escuro passa para o
@@ -568,10 +568,10 @@ table.dados td .ev-linha2{overflow:hidden; text-overflow:ellipsis}
 .grafico-hastes .esc{text-anchor:end}
 .grafico-hastes .dia,.grafico-hastes .val{text-anchor:middle}
 .grafico-hastes .val{fill:var(--tinta); font-weight:700; font-size:9.5px}
-.grafico-hastes .tend{fill:none; stroke:#0C6C78; stroke-width:1.5; stroke-opacity:.35; stroke-linejoin:round}
-.grafico-hastes .haste{stroke:#0C6C78; stroke-width:2; stroke-opacity:.45; stroke-linecap:round}
-.grafico-hastes .baixo{fill:#0C6C78; stroke:var(--branco); stroke-width:1.5}
-.grafico-hastes .alto{fill:var(--branco); stroke:#0C6C78; stroke-width:1.8}
+.grafico-hastes .tend{fill:none; stroke:var(--indigo); stroke-width:1.5; stroke-opacity:.35; stroke-linejoin:round}
+.grafico-hastes .haste{stroke:var(--indigo); stroke-width:2; stroke-opacity:.45; stroke-linecap:round}
+.grafico-hastes .baixo{fill:var(--indigo); stroke:var(--branco); stroke-width:1.5}
+.grafico-hastes .alto{fill:var(--branco); stroke:var(--indigo); stroke-width:1.8}
 .grafico-hastes a:hover .dia{fill:var(--tinta); font-weight:700}
 /* Logo do destino no seletor do topo. */
 .suspenso .logo-menu{width:28px; height:28px; flex:none}

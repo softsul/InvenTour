@@ -9,11 +9,11 @@
   },
   "android": {
     "allowMixedContent": false,
-    "backgroundColor": "#0C6C78"
+    "backgroundColor": "#167965"
   },
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#0C6C78"
+    "backgroundColor": "#167965"
   },
-  "appendUserAgent": "InvenTourCampo/32"
+  "appendUserAgent": "InvenTourCampo/33"
 }

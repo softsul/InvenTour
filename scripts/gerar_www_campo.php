@@ -36,7 +36,7 @@ foreach (['tema.css', 'inventour.css', 'coleta.js'] as $a) {
 foreach (glob("{$assets}/fontes/*.woff2") ?: [] as $f) {
     copy($f, "{$www}/assets/fontes/" . basename($f));
 }
-foreach (['emblema.svg', 'marca.css'] as $a) {
+foreach (['emblema.svg', 'nome.svg', 'marca.css'] as $a) {
     if (is_file("{$assets}/marca/{$a}")) {
         copy("{$assets}/marca/{$a}", "{$www}/assets/marca/{$a}");
     }
@@ -60,7 +60,7 @@ svgSprite();
 $sprite = (string) ob_get_clean();
 $logo = logoInvenTour('logo');
 // Dentro do app o endereço da marca não leva a versão do painel.
-$logo = (string) preg_replace('#/assets/marca/emblema\.svg\?v=\d+#', '/assets/marca/emblema.svg', $logo);
+$logo = (string) preg_replace('#/assets/marca/(emblema|nome)\.svg\?v=\d+#', '/assets/marca/$1.svg', $logo);
 // "CAMPO" logo abaixo do "inventour", alinhado à direita da palavra.
 $logo = (string) preg_replace('#(<svg class="marca-nome-svg".*?</svg>)#s', '<span class="marca-nome-campo">$1<span class="marca-campo">CAMPO</span></span>', $logo);
 

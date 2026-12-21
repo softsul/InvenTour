@@ -2,9 +2,11 @@
    Marca do InvenTour: cores, emblema animado, tela de entrada e erro.
    Softsul Software
 
-   Estrutura copiada do EventCity (20/11/2026), com a arte e as cores do site
-   inventour.com.br: emblema em emblema.svg, verde-água, azul-marinho, azul e
-   dourado. Os nomes das variáveis (rosa, marinho, laranja, papel) ficaram os
+   Estrutura copiada do EventCity (20/11/2026). Arte e cores do manual da
+   marca V2 (21/12/2026, docs/marca-inventour-manual-v2.pdf): emblema em
+   emblema.svg, nome em nome.svg, azul-marinho #0B426B, verde #20B295, ouro
+   #F3B137, azul #1E6EA7, azul-claro #63B6E5 e verde-claro #65C48A. Os nomes
+   das variáveis (rosa, marinho, laranja, papel) ficaram os
    do EventCity para o código das duas casas continuar igual; as cores são
    as do InvenTour. Na entrada, o emblema fica sobre um mapa vivo (pinos,
    rota e ondas de localização), feito só com SVG e CSS porque a CSP do
@@ -12,14 +14,16 @@
    ========================================================================== */
 
 :root{
-  --marca-rosa:#18A890;
-  --marca-marinho:#003C60;
-  --marca-laranja:#D6B23C;
-  --marca-papel:#2E7CA6;
+  --marca-rosa:#20B295;
+  --marca-marinho:#0B426B;
+  --marca-laranja:#F3B137;
+  --marca-papel:#1E6EA7;
+  --marca-azul-claro:#63B6E5;
+  --marca-verde-claro:#65C48A;
   --marca-noite:#0A0E1C;
-  /* O marinho do logo some sobre fundo escuro (1,8:1). Em tela escura ele
-     clareia para o mesmo azul, mais claro (8:1). */
-  --marca-marinho-claro:#8FA8DC;
+  /* O marinho do logo some sobre fundo escuro. Em tela escura ele vira o
+     azul-claro da paleta (8:1). */
+  --marca-marinho-claro:#63B6E5;
 }
 
 /* O logo: o verde-água herda fill, o marinho usa color. */
@@ -28,10 +32,12 @@
 .marca-svg .marca-emblema-img{width:100%}
 .marca-svg .marca-nome-svg{width:100%}
 .marca-svg.marca-emblema{aspect-ratio:1/1}
-.marca-svg.marca-nome{aspect-ratio:480/100}
-/* O logo: emblema e nome lado a lado, o emblema com 26% da largura. */
-.marca-svg.marca-logo{display:flex; align-items:center; gap:4%; aspect-ratio:600/120}
-.marca-svg.marca-logo .marca-emblema-img{width:18%; flex:none}
+.marca-svg.marca-nome{aspect-ratio:157.6/26.2}
+.marca-svg.marca-completo{aspect-ratio:157.6/41.2}
+/* O logo: emblema e nome lado a lado, como no manual (o emblema com a altura
+   de uma vez e meia a do nome). */
+.marca-svg.marca-logo{display:flex; align-items:center; gap:3%; aspect-ratio:200/38}
+.marca-svg.marca-logo .marca-emblema-img{width:19%; flex:none}
 .marca-svg.marca-logo .marca-nome-svg{flex:1}
 [data-tema="escuro"] .marca-svg,
 .palco-escuro .marca-svg{color:var(--marca-marinho-claro)}
@@ -46,7 +52,7 @@
   animation:it-surge 1s ease both}
 .explosao .halo{
   position:absolute; left:50%; top:50%; width:70%; height:70%; translate:-50% -50%; border-radius:50%;
-  background:radial-gradient(circle, rgba(24,168,144,.30), rgba(46,124,166,.14) 45%, transparent 70%);
+  background:radial-gradient(circle, rgba(32,178,149,.30), rgba(30,110,167,.14) 45%, transparent 70%);
   filter:blur(calc(var(--tam) * .037)); animation:it-halo 6s ease-in-out infinite;
 }
 .explosao .mapa-vivo{position:absolute; inset:0; width:100%; height:100%; overflow:visible;
@@ -65,7 +71,7 @@
   animation:it-ping 2.8s ease-out infinite}
 .mapa-vivo .pino.verde{color:var(--marca-rosa)}
 .mapa-vivo .pino.ouro{color:var(--marca-laranja)}
-.mapa-vivo .pino.azul{color:#63B6E5}
+.mapa-vivo .pino.azul{color:var(--marca-azul-claro)}
 .mapa-vivo > g:nth-of-type(2) .pino{animation-delay:.5s}
 .mapa-vivo > g:nth-of-type(3) .pino{animation-delay:.9s}
 .mapa-vivo > g:nth-of-type(4) .pino{animation-delay:1.3s}
@@ -84,6 +90,9 @@
 .explosao .emblema-central{
   position:absolute; left:50%; top:50%; width:30%; height:30%; translate:-50% -50%;
   color:var(--marca-marinho-claro);
+  /* O marinho do emblema some no escuro: ele fica num disco branco, como
+     no site inventour.com.br. */
+  background:#fff; border-radius:50%; padding:4.5%; box-sizing:border-box;
   filter:drop-shadow(0 6px 22px rgba(0,0,0,.45));
   animation:it-respira 5.5s ease-in-out infinite, it-surge 1.1s .15s ease both;
 }
@@ -107,8 +116,8 @@
 /* O fundo da marca: a noite do site com o brilho verde-água e azul no centro. */
 .palco-escuro{
   background:
-    radial-gradient(120% 90% at 50% 30%, rgba(24,168,144,.13), transparent 46%),
-    radial-gradient(120% 90% at 50% 30%, rgba(46,124,166,.10), transparent 58%),
+    radial-gradient(120% 90% at 50% 30%, rgba(32,178,149,.13), transparent 46%),
+    radial-gradient(120% 90% at 50% 30%, rgba(30,110,167,.10), transparent 58%),
     radial-gradient(140% 120% at 50% 120%, rgba(28,62,115,.30), transparent 60%),
     var(--marca-noite);
   color:#F3F5FB;
@@ -138,14 +147,14 @@
    frase da tela. O formulário segue o tema. */
 .acesso-marca.palco-escuro{position:relative; overflow:hidden; justify-content:center; align-items:center; text-align:center; gap:22px}
 .acesso-marca .explosao{--tam:300px; margin-bottom:-6px}
-.acesso-marca .marca-nome{width:min(220px, 60%); animation:it-sobe .8s .35s cubic-bezier(.2,.8,.2,1) both}
+.acesso-marca .marca-nome, .acesso-marca .marca-completo{width:min(260px, 66%); animation:it-sobe .8s .35s cubic-bezier(.2,.8,.2,1) both}
 .acesso-marca .dizer{align-items:center; animation:it-sobe .8s .5s cubic-bezier(.2,.8,.2,1) both}
 .acesso-marca.palco-escuro h1{color:#fff}
 .acesso-marca.palco-escuro p{color:rgba(226,232,244,.66)}
 .acesso-marca.palco-escuro .assinatura{color:rgba(226,232,244,.45); animation:it-surge 1s 1s ease both}
 @media (max-width:880px){
   .acesso-marca .explosao{--tam:190px; margin:-16px 0 -18px}
-  .acesso-marca .marca-nome{width:160px}
+  .acesso-marca .marca-nome, .acesso-marca .marca-completo{width:200px}
 }
 
 /* --------------------------------------------------- páginas de erro
